@@ -14,43 +14,42 @@ export default function Home() {
 	};
 
 	useEffect(() => {
-  if (!aboutRef.current && !projectsRef.current && !contactRef.current) return;
+		if (!aboutRef.current && !projectsRef.current && !contactRef.current) return;
 
-  const sections: React.RefObject<HTMLDivElement | null>[] = [
-		aboutRef,
-		projectsRef,
-		contactRef,
-	];
+		const sections: React.RefObject<HTMLDivElement | null>[] = [
+			aboutRef,
+			projectsRef,
+			contactRef,
+		];
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        const id = entry.target.id; // entry.target is Element, but id exists
-        if (entry.isIntersecting && id) {
-          setActiveSection(id);
-        }
-      });
-    },
-    { threshold: 0.5 }
-  );
+		const observer = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					const id = entry.target.id;
+					if (entry.isIntersecting && id) {
+						setActiveSection(id);
+					}
+				});
+			},
+			{ threshold: 0.5 }
+		);
 
-  sections.forEach((sectionRef) => {
-    if (sectionRef.current) observer.observe(sectionRef.current);
-  });
+		sections.forEach((sectionRef) => {
+			if (sectionRef.current) observer.observe(sectionRef.current);
+		});
 
-  return () => {
-    sections.forEach((sectionRef) => {
-      if (sectionRef.current) observer.unobserve(sectionRef.current);
-    });
-  };
-}, [aboutRef, projectsRef, contactRef]);
-
+		return () => {
+			sections.forEach((sectionRef) => {
+				if (sectionRef.current) observer.unobserve(sectionRef.current);
+			});
+		};
+	}, [aboutRef, projectsRef, contactRef]);
 
 	return (
-		<div className="flex min-h-screen">
-			{/* Sidebar */}
-			<nav className="w-48 fixed h-screen p-6 ml-12 flex flex-col items-center justify-center">
-				<div className="flex flex-col w-48 h-60 p-6 space-y-8 items-center justify-center shadow-md">
+		<div className="flex flex-col md:flex-row min-h-screen">
+			{/* Sidebar (desktop) / Top Nav (mobile) */}
+			<nav className="w-full md:w-48 fixed md:fixed md:h-screen p-4 md:p-6 md:ml-12 flex md:flex-col items-center justify-center bg-[var(--background)]">
+				<div className="flex flex-row md:flex-col w-full py-5 md:w-48 md:h-60 space-x-4 md:space-x-0 md:space-y-8 items-center justify-center shadow-md">
 					<button
 						type="button"
 						onClick={() => scrollToSection(aboutRef)}
@@ -90,18 +89,18 @@ export default function Home() {
 			</nav>
 
 			{/* Page Content */}
-			<main className="ml-72 flex-1">
+			<main className="flex-1 md:ml-72 mt-16 md:mt-0">
 				<section
 					id="about"
 					ref={aboutRef}
-					className="h-screen flex flex-col items-center justify-center text-center"
+					className="h-screen flex flex-col items-center justify-center text-center px-4"
 				>
 					<h1 className="text-4xl">Christopher Wright</h1>
 					<h2 className="text-2xl text-[var(--subhead)]">
 						Applied AI Specialist
 					</h2>
 					<br />
-					<p className="ml-10 mr-10 text-left">
+					<p className="text-left max-w-xl">
 						Building the skills to turn AI from algorithms into change in your
 						community.
 					</p>
@@ -110,7 +109,7 @@ export default function Home() {
 				<section
 					id="projects"
 					ref={projectsRef}
-					className="h-screen flex flex-col items-center justify-center text-center"
+					className="h-screen flex flex-col items-center justify-center text-center px-4"
 				>
 					<h1 className="text-4xl">Projects</h1>
 					<br />
@@ -120,7 +119,7 @@ export default function Home() {
 				<section
 					id="contact"
 					ref={contactRef}
-					className="h-screen flex flex-col items-center justify-center text-center"
+					className="h-screen flex flex-col items-center justify-center text-center px-4"
 				>
 					<h1 className="text-4xl">Contact</h1>
 					<br />
