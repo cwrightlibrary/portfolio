@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import { useRef, useState, useEffect, type RefObject } from "react";
 
 export default function Home() {
@@ -29,7 +29,7 @@ export default function Home() {
           }
         });
       },
-      { root: null, rootMargin: "0px", threshold: 0.6 }
+      { threshold: 0.6 }
     );
 
     sections.forEach((section) => {
@@ -41,21 +41,39 @@ export default function Home() {
         if (section.ref.current) observer.unobserve(section.ref.current);
       });
     };
-  }, []);
+  }, [sections]);
 
   return (
     <div className="flex min-h-screen">
       {/* Sidebar */}
       <nav className="w-48 fixed h-screen p-6 ml-12 flex flex-col items-center justify-center">
-        <div className="flex flex-col w-48 h-60 p-6 space-y-4 items-center justify-center shadow-md">
-          <button onClick={() => scrollToSection(aboutRef)} className="cursor-pointer">About Me</button>
+        <div className="flex flex-col w-48 h-60 p-6 space-y-8 items-center justify-center shadow-md">
+          {/* <button onClick={() => scrollToSection(aboutRef)} className="cursor-pointer">About Me</button>
           <button onClick={() => scrollToSection(projectsRef)} className="cursor-pointer">My Projects</button>
-          <button onClick={() => scrollToSection(contactRef)} className="cursor-pointer">Contact Me</button>
+          <button onClick={() => scrollToSection(contactRef)} className="cursor-pointer">Contact Me</button> */}
+          <button
+            type="button"
+            onClick={() => scrollToSection(aboutRef)}
+            className={`cursor-pointer transition-colors duration-200 ${
+              activeSection === "about" ? "text-yellow-400 font-bold" : "text-white"
+            }`}>About Me</button>
+          <button
+            type="button"
+            onClick={() => scrollToSection(projectsRef)}
+            className={`cursor-pointer transition-colors duration-200 ${
+              activeSection === "projects" ? "text-yellow-400 font-bold" : "text-white"
+            }`}>My Projects</button>
+          <button
+            type="button"
+            onClick={() => scrollToSection(contactRef)}
+            className={`cursor-pointer transition-colors duration-200 ${
+              activeSection === "contact" ? "text-yellow-400 font-bold" : "text-white"
+            }`}>Contact Me</button>
         </div>
       </nav>
 
       {/* Page Content */}
-      <main className="ml-48 flex-1">
+      <main className="ml-72 flex-1">
         <section ref={aboutRef} className="h-screen flex items-center justify-center">
           <h1 className="text-4xl">About Me</h1>
         </section>
