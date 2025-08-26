@@ -1,5 +1,6 @@
 "use client";
-import { useRef, useState, useEffect, type RefObject } from "react";
+
+import { useRef, useState, useEffect } from "react";
 
 export default function Home() {
 	const aboutRef = useRef<HTMLDivElement | null>(null);
@@ -8,40 +9,42 @@ export default function Home() {
 
 	const [activeSection, setActiveSection] = useState<string>("about");
 
-	const sections: {id: string; ref: RefObject<HTMLDivElement> }[] = [
-		{ id: "about", ref: aboutRef },
-		{ id: "projects", ref: projectsRef },
-		{ id: "contact", ref: contactRef },
-	];
-
-	const scrollToSection = (ref: RefObject<HTMLDivElement | null>) => {
-		if (ref.current) {
-			ref.current.scrollIntoView({ behavior: "smooth" });
-		}
+	const scrollToSection = (ref: React.RefObject<HTMLDivElement | null>) => {
+		ref.current?.scrollIntoView({ behavior: "smooth" });
 	};
 
 	useEffect(() => {
-		const observer = new IntersectionObserver(
-			(entries) => {
-				entries.forEach((entry) => {
-					if (entry.isIntersecting) {
-						setActiveSection(entry.target.id);
-					}
-				});
-			},
-			{ threshold: 0.6 }
-		);
+  if (!aboutRef.current && !projectsRef.current && !contactRef.current) return;
 
-		sections.forEach((section) => {
-			if (section.ref.current) observer.observe(section.ref.current);
-		});
+  const sections: React.RefObject<HTMLDivElement | null>[] = [
+		aboutRef,
+		projectsRef,
+		contactRef,
+	];
 
-		return () => {
-			sections.forEach((section) => {
-				if (section.ref.current) observer.unobserve(section.ref.current);
-			});
-		};
-	}, [sections]);
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const id = entry.target.id; // entry.target is Element, but id exists
+        if (entry.isIntersecting && id) {
+          setActiveSection(id);
+        }
+      });
+    },
+    { threshold: 0.5 }
+  );
+
+  sections.forEach((sectionRef) => {
+    if (sectionRef.current) observer.observe(sectionRef.current);
+  });
+
+  return () => {
+    sections.forEach((sectionRef) => {
+      if (sectionRef.current) observer.unobserve(sectionRef.current);
+    });
+  };
+}, [aboutRef, projectsRef, contactRef]);
+
 
 	return (
 		<div className="flex min-h-screen">
@@ -52,7 +55,9 @@ export default function Home() {
 						type="button"
 						onClick={() => scrollToSection(aboutRef)}
 						className={`cursor-pointer transition-colors duration-200 px-1 py-0.4 ${
-							activeSection === "about" ? "bg-[var(--highlight)] text-[var(--foreground)]" : "text-[var(--nav-inactive)]"
+							activeSection === "about"
+								? "bg-[var(--highlight)] text-[var(--foreground)]"
+								: "text-[var(--nav-inactive)]"
 						}`}
 					>
 						About Me
@@ -62,17 +67,21 @@ export default function Home() {
 						type="button"
 						onClick={() => scrollToSection(projectsRef)}
 						className={`cursor-pointer transition-colors duration-200 px-1 py-0.4 ${
-							activeSection === "projects" ? "bg-[var(--highlight)] text-[var(--foreground)]" : "text-[var(--nav-inactive)]"
+							activeSection === "projects"
+								? "bg-[var(--highlight)] text-[var(--foreground)]"
+								: "text-[var(--nav-inactive)]"
 						}`}
 					>
 						My Projects
 					</button>
-						
+
 					<button
 						type="button"
 						onClick={() => scrollToSection(contactRef)}
 						className={`cursor-pointer transition-colors duration-200 px-2 py-0.4 ${
-							activeSection === "contact" ? "bg-[var(--highlight)] text-[var(--foreground)]" : "text-[var(--nav-inactive)]"
+							activeSection === "contact"
+								? "bg-[var(--highlight)] text-[var(--foreground)]"
+								: "text-[var(--nav-inactive)]"
 						}`}
 					>
 						Contact Me
@@ -82,23 +91,42 @@ export default function Home() {
 
 			{/* Page Content */}
 			<main className="ml-72 flex-1">
-				<section id="about" ref={aboutRef} className="h-screen flex flex-col items-center justify-center text-center">
+				<section
+					id="about"
+					ref={aboutRef}
+					className="h-screen flex flex-col items-center justify-center text-center"
+				>
 					<h1 className="text-4xl">Christopher Wright</h1>
-					<h2 className="text-2xl text-[var(--subhead)]">Applied AI Specialist</h2>
-					<br></br>
-					<p className="ml-10 mr-10 text-left">Building the skills to turn AI from algorithms into change in your community.</p>
+					<h2 className="text-2xl text-[var(--subhead)]">
+						Applied AI Specialist
+					</h2>
+					<br />
+					<p className="ml-10 mr-10 text-left">
+						Building the skills to turn AI from algorithms into change in your
+						community.
+					</p>
 				</section>
 
-				<section id="projects" ref={projectsRef} className="h-screen flex flex-col items-center justify-center text-center">
+				<section
+					id="projects"
+					ref={projectsRef}
+					className="h-screen flex flex-col items-center justify-center text-center"
+				>
 					<h1 className="text-4xl">Projects</h1>
-					<br></br>
+					<br />
 					<p>Updating soon...</p>
 				</section>
 
-				<section id="contact" ref={contactRef} className="h-screen flex flex-col items-center justify-center text-center">
+				<section
+					id="contact"
+					ref={contactRef}
+					className="h-screen flex flex-col items-center justify-center text-center"
+				>
 					<h1 className="text-4xl">Contact</h1>
-					<br></br>
-					<p><a href="mailto:jpchriswright@icloud.com">Let's talk!</a></p>
+					<br />
+					<p>
+						<a href="mailto:jpchriswright@icloud.com">Let&apos;s talk!</a>
+					</p>
 				</section>
 			</main>
 		</div>
