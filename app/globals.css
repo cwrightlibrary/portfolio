@@ -1,41 +1,53 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F9EBED;
-  --foreground: #270D16;
-  --main-background: #FFF3F5;
+	--background: #F9EBED;
+	--main-background: #FFF3F5;
+	--foreground: #270D16;
+
+	--subhead: #4B373E;
+	--nav-inactive: #7E6970;
+	--highlight: #F3CF6D;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--font-sans: var(--font-geist-sans);
+	--font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #190F12;
-    --foreground: #F9EBED;
-    --main-background: #1F1619;
-  }
+	:root {
+		--background: #190F12;
+		--main-background: #1F1619;
+		--foreground: #F9EBED;
+
+		--subhead: #BCAFB0;
+		--nav-inactive: #9E9293;
+		--highlight: #B58E24;
+	}
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-redaction), serif;
+	background: var(--background);
+	color: var(--foreground);
+	font-family: var(--font-redaction), serif;
 }
 
 main {
-  background: var(--main-background);
+	background: var(--main-background);
 }
 
 h1 {
-  font-family: var(--font-redaction), serif;
-  font-weight: 700;
+	font-family: var(--font-redaction), serif;
+	font-weight: 700;
+}
+
+h2 {
+	font-family: var(--font-redaction), serif;
 }
 
 .bold-text {
-  font-weight: 700;
+	font-weight: 700;
 }
